@@ -30,15 +30,10 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.image }}:latest
 
-      - name: Deploy to Hetzner
+      - name: Restart deployment on Hetzner
         uses: appleboy/ssh-action@v1.2.0
         with:
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_KEY }}
-          script: |
-            cd /opt/foodtruckfestival
-            echo "${{ secrets.GHCR_PULL_TOKEN }}" | docker login ghcr.io -u "${{ github.repository_owner }}" --password-stdin
-            docker compose pull web
-            docker compose up -d
-            docker image prune -f
+          script: deploy

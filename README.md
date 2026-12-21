@@ -26,13 +26,11 @@ npm run render:wide       # 1920x1080 voor Facebook/YouTube/website
 
 ## Deploy (Hetzner)
 
-1. DNS: A-record `foodtruck.jc-data-automation.com` -> IP van de server.
-2. Server (Docker + compose geïnstalleerd):
-   ```
-   mkdir -p /opt/foodtruckfestival && cd /opt/foodtruckfestival
-   # kopieer deploy/docker-compose.yml en deploy/Caddyfile hierheen
-   echo "GH_USER=<github-gebruiker-lowercase>" > .env
-   ```
-3. GitHub repo secrets: `SSH_HOST`, `SSH_USER`, `SSH_KEY` (private key van een deploy-user),
-   `GHCR_PULL_TOKEN` (PAT met `read:packages`).
-4. Push naar `main` -> image wordt gebouwd naar GHCR en op de server herstart.
+Draait op k3s (Traefik + cert-manager) in de namespace `foodtruckfestival`. Manifest: `k8s/foodtruckfestival.yaml`.
+
+1. DNS: A-record `foodtruck.jc-data-automation.com` -> `37.27.85.64`. Daarna haalt cert-manager het certificaat op.
+2. Eenmalig: `kubectl apply -f k8s/foodtruckfestival.yaml` op de server.
+3. GitHub repo secrets: `SSH_HOST` (`37.27.85.64`), `SSH_USER` (`root`) en `SSH_KEY` (private deploy-sleutel).
+   Die sleutel kan op de server door een forced command enkel `rollout restart deployment/web` in deze namespace uitvoeren.
+4. Het GHCR-package `foodtruckfestival` moet publiek zijn, anders kan de cluster de image niet ophalen.
+5. Push naar `main` -> image wordt gebouwd naar GHCR en de deployment herstart.
