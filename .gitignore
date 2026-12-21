@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.env
+video/out/
+video/node_modules/
+.DS_Store
+assets-inbox/*.jpg
+video/public/foto-*.jpg
