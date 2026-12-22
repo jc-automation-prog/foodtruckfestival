@@ -101,7 +101,19 @@ h2 { font-size: clamp(2rem, 6vw, 4rem); margin-bottom: 1rem; }
 .video video { width: 100%; height: 100%; display: block; object-fit: cover; }
 .video-fallback { position: absolute; inset: auto 0 0 0; padding: 0.6rem 1rem; font-size: 0.85rem; color: var(--muted); pointer-events: none; }
 
+.sponsoring { padding-top: 6rem; }
+.small-h1 { font-size: clamp(2.5rem, 8vw, 5rem); margin-bottom: 1rem; }
 .sponsors { text-align: center; }
+.sponsors .sub { margin-top: 3.5rem; }
+.sponsor-wall { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.2rem; margin: 2rem 0; }
+.sponsor-logo { background: #fff; border-radius: 18px; padding: 1rem 1.4rem; display: flex; align-items: center; justify-content: center; height: 90px; min-width: 150px; transition: transform 0.2s; }
+.sponsor-logo:hover { transform: translateY(-4px) scale(1.04); }
+.sponsor-logo img { max-height: 100%; max-width: 180px; object-fit: contain; }
+.sponsor-logo.hoofd { height: 150px; min-width: 280px; }
+.sponsor-slot { height: 90px; min-width: 150px; border: 2px dashed rgba(255, 255, 255, 0.25); border-radius: 18px; display: flex; align-items: center; justify-content: center; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.8rem; }
+.sponsors .muted a { color: var(--yellow); }
+.back { display: inline-block; margin-bottom: 1.5rem; color: var(--yellow); text-decoration: none; font-weight: 700; }
+.sponsor-logo.premium { height: 115px; min-width: 200px; }
 .sponsors .lead { margin: 0 auto 2.5rem; }
 .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; margin-bottom: 2.5rem; text-align: left; }
 .tier { background: var(--bg2); border-radius: var(--radius); padding: 2rem; border: 2px solid rgba(255, 255, 255, 0.1); }

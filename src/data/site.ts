@@ -9,8 +9,8 @@ export const site = {
   location: 'Kerkplein, Koewacht',
   mapQuery: 'Kerkplein, Koewacht',
   facebook: 'https://www.facebook.com/profile.php?id=61575292423416',
-  // TODO: vervangen door het echte e-mailadres van de organisatie
-  email: 'info@foodtruck.jc-data-automation.com',
+  // Contactadres uit het sponsorvoorstel van de stichting
+  email: 'foodtruckfestivalkoewacht@gmail.com',
   whatsapp: '32478623174',
 };
 
@@ -49,8 +49,13 @@ export const program = [
   { time: '22:00', title: 'Einde', text: 'Veilig naar huis, tot volgend jaar!' },
 ];
 
+// Bron: sponsorvoorstel 2027
 export const sponsorTiers = [
-  { name: 'Vriend', price: 'vanaf 250 €', perks: ['Naamvermelding op de website', 'Vermelding op social media'] },
-  { name: 'Partner', price: 'vanaf 750 €', perks: ['Logo op website en affiche', 'Banner op het terrein', 'Vermelding in de aftermovie'] },
-  { name: 'Hoofdsponsor', price: 'op aanvraag', perks: ['Naamgeving van het podium', 'Logo in alle communicatie', 'Eigen stand op het festival', 'Prominent in de aftermovie'] },
+  { name: 'Basis sponsor', price: '€ 50', perks: ['Vermelding op de officiële website'] },
+  { name: 'Standaard sponsor', price: '€ 100', perks: ['Vermelding op Instagram, Facebook en website', 'Poster speciaal ontworpen voor het festival'] },
+  { name: 'Premium sponsor', price: '€ 150', perks: ['Vermelding op Instagram, Facebook en website', 'Unieke festivalposter', 'Bedrijfslogo op de achterkant van het vrijwilligersshirt'] },
+  { name: 'Hoofdsponsor', price: 'vanaf € 750', perks: ['Extra grote vermelding op alle kanalen', 'Groot logo op de festivalposter', 'Extra groot logo op het vrijwilligersshirt', 'Uitgelicht als hoofdsponsor in alle communicatie'] },
 ];
+
+// Voeg sponsors toe zodra bevestigd: logo in /public/sponsors/ (bv. '/sponsors/bakkerij.png')
+export const sponsors: { name: string; tier: 'hoofd' | 'premium' | 'standaard' | 'basis'; logo: string; url?: string }[] = [];

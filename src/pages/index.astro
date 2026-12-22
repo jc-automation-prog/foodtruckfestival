@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Countdown from '../components/Countdown';
 import HorizontalGallery from '../components/HorizontalGallery';
-import { site, trucks, gallery, program, bands } from '../data/site';
+import { site, trucks, gallery, program, bands, sponsors } from '../data/site';
 
 const marquee = ['BURGERS', 'TACO\'S', 'PIZZA', 'FRIET', 'WAFELS', 'BBQ', 'COCKTAILS', 'LIVE MUZIEK'];
 ---
@@ -20,6 +20,7 @@ const marquee = ['BURGERS', 'TACO\'S', 'PIZZA', 'FRIET', 'WAFELS', 'BBQ', 'COCKT
       <a href="#trucks">Trucks</a>
       <a href="#programma">Programma</a>
       <a href="#sfeer">Sfeer</a>
+      <a href="#sponsors">Sponsors</a>
       <a class="btn small" href={site.facebook} target="_blank" rel="noopener">Facebook</a>
     </nav>
   </header>
@@ -99,6 +100,26 @@ const marquee = ['BURGERS', 'TACO\'S', 'PIZZA', 'FRIET', 'WAFELS', 'BBQ', 'COCKT
     <section id="sfeer" class="gallery-wrap">
       <h2 class="gallery-title">Sfeer van <span class="grad">vorig jaar</span></h2>
       <HorizontalGallery client:visible items={gallery} />
+    </section>
+
+    <section class="section sponsors" id="sponsors">
+      <h2 data-reveal>Onze <span class="grad">sponsors</span></h2>
+      {sponsors.length > 0 ? (
+        <div class="sponsor-wall" data-reveal>
+          {sponsors.map((s) => (
+            <a class={`sponsor-logo ${s.tier}`} href={s.url ?? '#'} target="_blank" rel="noopener" title={s.name}>
+              <img src={s.logo} alt={s.name} loading="lazy" />
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="sponsor-wall" data-reveal>
+          {Array.from({ length: 6 }).map(() => <div class="sponsor-slot">Binnenkort</div>)}
+        </div>
+      )}
+      <p class="muted" data-reveal>
+        Wil je het festival steunen? <a href="/sponsoring">Bekijk de sponsormogelijkheden</a>.
+      </p>
     </section>
 
     <section class="section" id="praktisch">

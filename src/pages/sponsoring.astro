@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site, sponsorTiers } from '../data/site';
+
+const mailto = `mailto:${site.email}?subject=Sponsoring%20Foodtruck%20Festival%20Koewacht%202027`;
+---
+<Layout title={`Sponsoring – ${site.name}`}>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <main class="section sponsors sponsoring">
+    <a class="back" href="/#sponsors">&larr; Terug naar de website</a>
+    <h1 class="small-h1">Word <span class="grad">sponsor</span></h1>
+    <p class="lead">
+      Promoot je bedrijf bij een groot, lokaal en betrokken publiek en steun een uniek evenement in Koewacht.
+      {site.dateLabel}, {site.location}.
+    </p>
+    <div class="tiers">
+      {sponsorTiers.map((t) => (
+        <article class="tier">
+          <h3>{t.name}</h3>
+          <p class="price">{t.price}</p>
+          <ul>{t.perks.map((p) => <li>{p}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+    <a class="btn" href={mailto}>Neem contact op</a>
+    <p class="muted" style="margin-top:1rem">{site.email}</p>
+  </main>
+</Layout>
